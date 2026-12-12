@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Second Look · AI safety grant review</title>
+<style>
+:root{--ink:#142f2c;--mid:#506863;--muted:#61746e;--line:#dbe2d9;--bg:#f4f5ef;--green:#006c59;--blue:#205fbb;--card:#fff;--orange:#ffb778;--lime:#ddf78a;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;padding:0;text-align:left}button,summary,input{outline-offset:3px}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #227ae8}button:disabled{cursor:default;opacity:.5}
+button,summary{-webkit-tap-highlight-color:transparent}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13}
+.wrap{max-width:1300px;width:92%;margin:auto}
+header{border-bottom:1px solid #d7ddd3}
+nav,.flex,.between,.brand,.actions,.identity,.smallline,.badge,.legend,.slot,.metrics,.number{display:flex;align-items:center}
+.between,nav{justify-content:space-between;gap:14px}
+nav{height:72px}.brand{gap:10px;font:bold 25px var(--serif);letter-spacing:-1.35px}.brand svg{width:35px;height:35px}.brand span{letter-spacing:-.5px;font:500 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding-left:18px;border-left:1px solid #c6cec4;margin-left:6px;color:var(--mid)}
+.actions{gap:18px}.badge,.label,.subtle,.column,.cut,.status{font-size:11px;font-weight:650;letter-spacing:1.15px;text-transform:uppercase}
+.badge{gap:7px;color:var(--mid)}.badge:before{content:"";width:7px;height:7px;background:#798f6e;border-radius:100%}
+.reset{display:flex;align-items:center;gap:7px;padding:8px 15px;border:1px solid #cdd8cd;border-radius:24px;background:#fff9;font-size:14px;font-weight:550}
+.reset:hover,.edit:hover,.link:hover{background:#e2ebdf}.reset svg{width:15px}
+.hero{padding:30px 0 26px}.hero h1{font:normal clamp(36px,3.3vw,49px)/1.13 var(--serif);letter-spacing:-1.9px}.hero p{color:var(--mid);margin-top:8px;font-size:16px}.budget{display:flex;gap:12px;align-items:center;background:#e4e9de;padding:13px 18px;border-radius:13px;font-size:14px;white-space:nowrap}.budget b{display:block;font-size:16px;line-height:1.35}.budget svg{width:29px;height:30px}
+main{padding-bottom:26px}.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:stretch}
+.card{border-radius:22px;background:white;border:1px solid var(--line)}
+.queue{padding:24px 25px 19px;display:flex;flex-direction:column}.queue h2{font-size:21px;letter-spacing:-.6px}.edit,.link{color:var(--green);font-size:14px;font-weight:600;border-radius:8px;padding:5px 8px;display:inline-flex;gap:7px;align-items:center}.edit svg{width:17px}.subtitle{color:var(--mid);font-size:14px;margin:5px 0 19px}.row,.column{display:grid;grid-template-columns:minmax(160px,1.58fr) minmax(90px,1fr) 64px 66px;gap:9px;align-items:center;text-align:left}
+.column{padding:0 12px 7px;font-size:10px;line-height:1.3;color:var(--muted);letter-spacing:.8px}.column span:nth-last-child(-n+2){text-align:right}.row{border:1.5px solid transparent;width:100%;border-radius:11px;padding:12px 11px;min-height:72px;margin:3px 0}.row:hover{background:#f3f7f6}.row.on{background:#eff6ff;border-color:#6f96d0}.row.recommended .rate{color:var(--blue)}.row.on .name{color:#144c98}.identity{gap:11px}.sign{width:31px;height:31px;border-radius:9px;background:#e6f3ed;color:#13644c;display:grid;place-items:center;flex-shrink:0}.sign svg{width:22px;height:22px}.sign.l{background:#fff0d7;color:#8f4b12}.sign.p{background:#dfeafa;color:#265eb3}.sign.c{background:#f0eafd;color:#704ba2}
+.name{font-size:16px;display:block;line-height:1.35;letter-spacing:-.35px}.desc{font-size:13px;color:var(--mid);display:block;margin-top:1px;line-height:1.32}.score,.rate{font-size:18px;text-align:right;letter-spacing:-.3px;font-weight:600}.rate{font-size:16px}.rate small{font-size:12px;color:var(--mid);display:block;font-weight:400}.track{position:relative;height:6px;background:#e6ebe8;border-radius:99px}.range{position:absolute;top:0;background:#86acac;bottom:0;border-radius:99px}.dot{position:absolute;top:50%;background:#126552;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:100%;box-shadow:0 0 0 2px white}.on .dot{background:var(--blue)}.on .range{background:#8cafe4}.cut{height:25px;display:flex;align-items:center;gap:11px;margin:2px 11px;color:#7b5423;font-size:10px;letter-spacing:1.1px}.cut:after{content:"";border-top:1px dashed #c9ad83;flex:1}
+.legend{gap:15px;font-size:12px;color:var(--mid);flex-wrap:wrap;margin:13px 12px 20px}.legend span{display:inline-flex;gap:7px;align-items:center}.legend i{background:#86acac;width:22px;height:6px;border-radius:6px}.legend span:first-child i{width:9px;height:9px;background:#126552}
+.outcome{margin-top:auto;padding:14px 16px;background:#edf2e8;border-radius:12px}.outcome b{display:block;font-size:16px;letter-spacing:-.2px}.outcome .label{color:var(--mid);font-size:10px;margin-bottom:4px;display:block}.outcome .target{text-align:right}.target b{font-size:19px;line-height:1.15}
+.detail{background:#103d36;color:#f4f9ef;padding:25px 28px;position:relative;overflow:hidden;display:flex;flex-direction:column;border-color:#103d36}.detail .label{display:inline-flex;align-items:center;gap:7px;color:var(--lime)}.detail h2{font:normal clamp(28px,2.4vw,37px)/1.12 var(--serif);letter-spacing:-1.05px;margin:15px 0 10px}.detail p{color:#d5e6dd;font-size:15px;max-width:55ch;line-height:1.47}.pill{border:1px solid #6e9387;color:#f4f9ef;border-radius:20px;padding:4px 11px;font-size:13px;line-height:1.3;font-weight:550;background:#235047}.metrics{margin:20px 0 18px;border:1px solid #456b5e;border-width:1px 0;padding:17px 0;align-items:flex-start}.metrics>div{flex:1;padding-left:17px;border-left:1px solid #456b5e}.metrics>div:first-child{padding-left:0;border-left:none}.number{font-size:31px;letter-spacing:-1px;line-height:1.15;margin-bottom:5px}.number small{font-size:15px;margin-left:4px;letter-spacing:-.2px}.metrics>div:first-child .number{color:var(--lime)}.metrics span{font-size:13px;color:#c4d9d0}.detail .eq{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#d6e7dd;margin:15px 0 5px}.detail .calc{font-size:13px;color:#c3d7cd;margin-bottom:18px}
+.branches{display:grid;gap:7px}.branch{border-radius:10px;background:#1e4b43;display:flex;align-items:center;padding:11px 13px;gap:13px}.odds{font-size:14px;font-weight:600;color:var(--lime);width:75px;flex-shrink:0}.bad .odds{color:var(--orange)}.change{font-size:14px;font-weight:500;line-height:1.32}.forecast{margin-left:auto;white-space:nowrap;font-size:16px;letter-spacing:-.35px}.buttonrow{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:5px}.primary{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:12px;padding:15px 17px;background:var(--lime);color:#16392d;font-weight:650;font-size:16px;flex:1}.primary:hover{background:#eafbaf}.primary svg{width:20px}.secondary{border:1px solid #679185;border-radius:11px;padding:14px 16px}.secondary:hover{background:#24574c}.evidence{padding:18px;margin:18px 0;background:#1e4b43;border-radius:13px}.evidence h3{font-size:18px;letter-spacing:-.35px;margin-bottom:9px}.evidence p{font-size:15px}.detail .hint{margin:15px 0 7px;font-size:13px}
+.method{margin-top:16px;border:1px solid #d7ded3;background:#ffffff70;border-radius:15px}
+summary{cursor:pointer;list-style:none;padding:15px 19px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:15px;font-weight:600;letter-spacing:-.15px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:24px/1 Arial}details[open] summary:after{content:"−"}.method article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding:7px 19px 22px;color:var(--mid);font-size:14px;line-height:1.55}.method b{color:var(--ink);display:block;margin-bottom:5px}
+footer{padding:15px 4px 0;font-size:12px;color:#60716b}.sr{position:absolute;overflow:hidden;clip:rect(0,0,0,0);width:1px;height:1px}
+dialog{width:min(590px,95%);border:0;border-radius:20px;padding:26px;color:inherit;max-height:92vh}dialog::backdrop{background:#08221e80}dialog h2{font:30px var(--serif);letter-spacing:-1px}dialog p{margin:10px 0;color:var(--mid);font-size:14px}dialog .primary{flex:0 0 auto;padding:11px 18px}.formrow{display:grid;gap:12px;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;align-items:center;margin:8px 0}input{min-width:0;width:100%;border-radius:7px;padding:9px 7px;background:#fafbf8;border:1px solid #a6b9b0;color:var(--ink)}.labels{color:var(--mid);font-size:13px}.formrow label{display:block}.formrow .name{font-size:14px}.actions2{justify-content:flex-end;margin-top:15px}.warn{color:#9d3a13}button:disabled{pointer-events:none}.rise{animation:up .24s ease-out}@keyframes up{from{transform:translateY(5px);opacity:.65}to{transform:none;opacity:1}}
+@media(min-width:1180px) and (min-height:860px){.row{min-height:78px}.hero{padding:32px 0 27px}}
+@media(max-width:1200px){.wrap{width:95%}.detail,.queue{padding:20px}.row,.column{grid-template-columns:minmax(153px,1.6fr) minmax(70px,1fr) 47px 59px;gap:7px}.identity{gap:8px}.metrics>div{padding-left:13px}.metrics span{font-size:12px}}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.wrap{width:min(94%,720px)}.hero{padding:20px 0}.brand span{display:none}.hero p{font-size:15px}.budget svg{display:none}.budget{padding:10px 13px}.queue{padding:20px}.detail{padding:23px}.row{min-height:62px}.method article{grid-template-columns:1fr;gap:13px}}
+@media(max-width:600px){nav{height:62px}.brand{font-size:22px;gap:6px}.badge{display:none}.hero{display:block}.hero h1{font-size:34px}.hero .budget{display:none}.hero p{font-size:14px}.queue,.detail{padding:16px;border-radius:17px}.queue h2{font-size:19px}.row,.column{grid-template-columns:minmax(105px,1.9fr) minmax(35px,1fr) 39px 51px;gap:5px;padding:9px 5px}.column{font-size:9px;letter-spacing:.1px}.column .wide,.sign,.legend span:last-child{display:none}.name{font-size:15px}.score,.rate{font-size:15px}.desc{font-size:12px}.legend{margin:13px 5px;gap:9px;font-size:11px}.outcome{padding:10px}.outcome b,.outcome .target b{font-size:14px}.outcome .label,.label{font-size:10px;letter-spacing:.5px}.metrics .number{font-size:26px}.metrics>div{padding-left:10px}.branch{gap:8px;padding:11px 9px}.forecast,.change,.odds{font-size:13px}.odds{width:56px}.detail .eq{font-size:12px}.buttonrow{flex-wrap:wrap}.primary,.secondary{text-align:center;font-size:15px}.formrow{gap:5px;grid-template-columns:1.55fr 1fr 1fr 1fr 1fr}.labels{font-size:11px}.formrow .name{font-size:12px}dialog{padding:15px}input{padding:9px 3px}.between{gap:8px}.edit{font-size:13px;padding:4px 0}.hero p::after{content:" Two grants of $50k each."}}
+@media(min-width:981px) and (max-height:940px){nav{height:63px}.hero{padding:19px 0}.row{min-height:70px}.legend{margin:10px 12px 13px}.detail .hint{margin:5px 0 8px}.detail .calc{margin-bottom:10px}.method{margin-top:13px}footer{padding-top:10px}main{padding-bottom:12px}}
+@media(min-width:981px) and (max-height:810px){nav{height:52px}.hero{padding:13px 0}.hero h1{font-size:36px}.hero p{margin-top:3px;font-size:14px}.row{min-height:60px;padding-top:7px;padding-bottom:7px}.legend{margin:8px 12px 11px}.detail,.queue{padding:16px 21px}.metrics{margin:12px 0;padding:12px 0}.detail h2{margin:10px 0 6px;font-size:30px}.detail p{font-size:14px}.detail .eq{margin-top:12px}.detail .calc{margin-bottom:9px}.branch{padding:9px 11px}.cut{height:20px}.subtitle{margin:5px 0 12px}.outcome{padding:10px 14px}.primary,.secondary{padding:12px 15px}.evidence{margin:12px 0;padding:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Review">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="17" r="12" stroke="#09745c" stroke-width="4.5" fill="none"/><circle cx="24" cy="23" r="12" stroke="#173b36" stroke-width="4.5" fill="none"/><circle cx="20" cy="20" r="3.5" fill="#a5c444"/></svg>Second Look <span>AI safety grants</span></div>
+<div class="actions"><span class="badge">Fictional case</span><button class="reset" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 2v6h6"/></svg>Reset case</button></div></nav></header>
+<main class="wrap">
+<div class="between hero"><div><h1>What should we verify first?</h1><p>Choose one check to improve the odds of independent replication within 12 months.</p></div>
+<div class="budget"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="8" width="21" height="19" rx="3"/><path d="M9 4h16a4 4 0 0 1 4 4v14M8 18l4 4 7-8"/></svg><div><b>2 grants × $50k</b>4 fictional proposals</div></div></div>
+<div class="grid">
+<section class="card queue" aria-labelledby="listTitle">
+<div class="between"><h2 id="listTitle">Current shortlist</h2><button id="edit" class="edit" aria-haspopup="dialog"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h4m5 0h9M2 16h10m5 0h3"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="14.5" cy="16" r="2.5"/></svg>Edit forecasts</button></div>
+<p class="subtitle">Ranked by replication chance. Select a proposal to inspect its check.</p>
+<div class="column" aria-hidden="true"><span>Proposal</span><span>Range <span class="wide">0–100%</span></span><span>Now</span><span>Pts/min</span></div>
+<div id="rows"></div>
+<div class="legend"><span><i></i>Current estimate</span><span><i></i>Estimates after fail / pass</span><span>Scale 0–100%</span></div>
+<div class="between outcome" id="pair"></div>
+</section>
+<section class="card detail" id="panel" aria-label="Check details"></section>
+</div>
+<details class="method" id="method"><summary>How the ranking works &amp; where it can fail</summary>
+<article><div><b>One shared milestone</b>Each grant aims to get its primary result independently replicated within 12 months. We value each replication equally. The two highest probabilities maximize their expected count. Ties follow the original proposal order.</div>
+<div><b>Expected value of one check</b>The current chance is the weighted mean of pass and fail estimates. For each result, compare the best pair after the check with keeping the old pair under that same result. Weight the gains by the odds of each result and divide by minutes. One point equals 0.01 expected replications.</div>
+<div><b>Review the assumptions</b>These are illustrative judgments, not calibrated predictions. The range shows two scenarios, not a confidence interval. Each check changes one proposal only. Different grant sizes, benefits, shared evidence or multiple rounds require a different model. Test assumptions before using this to inform a decision.</div></article></details>
+<footer class="between"><span>Illustrative AI safety proposals and evidence. No real grant decisions.</span><span>Offline · No data saved</span></footer>
+<div class="sr" id="status" role="status" aria-live="polite"></div>
+</main>
+<dialog id="editor" aria-labelledby="titleEdit"><form id="forecasts"><h2 id="titleEdit">Edit reviewer forecasts</h2>
+<p>Set the chance each check passes, the replication chances after a pass or fail, and the review time in minutes. The shortlist updates when you apply. This clears any revealed result.</p>
+<div class="formrow labels" aria-hidden="true"><span>Proposal</span><span>Pass odds %</span><span>If pass %</span><span>If fail %</span><span>Minutes</span></div><div id="fields"></div>
+<p class="warn" id="error" role="alert"></p><div class="flex actions2"><button type="button" id="cancel" class="link">Cancel</button><button class="primary" type="submit">Apply forecasts</button></div>
+</form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cases=[
+ {id:'a',name:'Cedar',desc:'Calibrated abstention',icon:'M12 3l8 13H4zM12 9v12M8 21h8',q:75,pass:88,fail:56,time:32,
+ question:'Do abstention gains hold on new topics?',check:'Review the topic split and rerun the calibration table on a held-out subject. Pass if the gain holds at the same answer rate.',
+ yes:'On an unseen subject, errors fall from 14% to 9% at the same answer rate.',no:'On the unseen subject, the error rate stays at 14% when answer rates match.'},
+ {id:'l',name:'Lantern',desc:'Multilingual evaluation',icon:'M5 5h14l-2 13H7zM8 2h8M8 21h8M12 9v5',q:60,pass:84,fail:54,time:20,
+ question:'Do independent reviewers agree across languages?',check:'Check the second reviewer’s scoring sheet. Pass if agreement reaches 85% in each of the three pilot languages.',
+ yes:'The reviewers agree on 91%, 88% and 86% of cases in the three languages.',no:'Agreement is 92%, 90% and 67%. The third language falls below the target.'},
+ {id:'p',name:'Papertrail',desc:'Citation verification',icon:'M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h5',q:40,pass:88,fail:48,time:8,
+ question:'Can the citation checker generalize?',check:'Open the blinded test sheet for unseen publishers. Pass if the checker correctly flags at least 18 of 20 unsupported citations.',
+ yes:'The blinded sheet shows 19 of 20 unsupported citations flagged across unseen publishers. The threshold was 18.',no:'The blinded sheet shows 13 of 20 unsupported citations flagged across unseen publishers. The threshold was 18.'},
+ {id:'c',name:'Chorus',desc:'Answer consistency',icon:'M2 10v4M7 5v14M12 2v20M17 7v10M22 9v6',q:25,pass:90,fail:42,time:18,
+ question:'Does the consistency gain survive paraphrasing?',check:'Compare the paired results on fresh paraphrases. Pass if agreement improves by at least 10 points with no drop in accuracy.',
+ yes:'Agreement on fresh paraphrases rises by 12 points, and accuracy stays flat.',no:'Agreement rises by only 4 points and accuracy falls by 3 points.'}
+];
+let data,active,shown=null;
+const num=n=>String(+n.toFixed(3)),pct=n=>num(n)+'%',rate=n=>n>0&&n<.005?'&lt;0.01':n.toFixed(2);
+const prior=x=>(x.q*x.pass+(100-x.q)*x.fail)/100;
+const prob=(x,signal)=>signal&&signal.id===x.id?x[signal.key]:prior(x);
+const rank=(signal=null)=>[...data].sort((a,b)=>prob(b,signal)-prob(a,signal)||cases.findIndex(x=>x.id===a.id)-cases.findIndex(x=>x.id===b.id));
+const sum=(pair,signal=null)=>pair.reduce((s,x)=>s+prob(x,signal),0);
+function assess(x){
+ const old=rank().slice(0,2);
+ function branch(key,weight){
+  const signal={id:x.id,key},after=rank(signal).slice(0,2),enter=after.find(y=>!old.includes(y)),leave=old.find(y=>!after.includes(y));
+  const gain=Math.max(0,Number((sum(after,signal)-sum(old,signal)).toFixed(6)));
+  return {key,weight,enter,leave,gain,change:enter?enter.name+' replaces '+leave.name:'Same two grants',after};
+ }
+ const pass=branch('pass',x.q),fail=branch('fail',100-x.q);
+ const gain=(pass.weight*pass.gain+fail.weight*fail.gain)/100;
+ return {pass,fail,gain,rate:gain/x.time,flip:(pass.enter?pass.weight:0)+(fail.enter?fail.weight:0)};
+}
+const best=()=>[...data].sort((a,b)=>assess(b).rate-assess(a).rate||a.time-b.time)[0];
+const arrow='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
+function render(){
+ const x=data.find(r=>r.id===active),a=assess(x),top=best(),order=rank(shown),pair=order.slice(0,2);
+ const pairName=pair.map(k=>k.name).join(' + ');
+ $('listTitle').textContent=shown?'Updated shortlist':'Current shortlist';
+ $('rows').innerHTML=order.map((y,i)=>{
+ const score=prob(y,shown),m=assess(y),sel=y.id===x.id,known=shown&&sel;
+ return (i===2?'<div class="cut">Funding cutoff</div>':'')+
+ `<button class="row ${sel?'on':''} ${!shown&&top===y?'recommended':''}" data-id="${y.id}" aria-pressed="${sel}" aria-label="${y.name}, ${y.desc}, ${i<2?'shortlisted':'below cutoff'}, ${pct(score)} chance.${shown?' Start a new comparison.':' Expected gain '+num(m.rate)+' points per minute.'}"><span class="identity"><span class="sign ${y.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${y.icon}"/></svg></span><span><b class="name">${y.name}</b><span class="desc">${y.desc}</span></span></span><span class="track" aria-hidden="true">${known?'':'<i class="range" style="left:'+y.fail+'%;width:'+(y.pass-y.fail)+'%"></i>'}<i class="dot" style="left:${score}%"></i></span><span class="score">${pct(score)}</span><span class="rate">${shown?(known?'✓':'—'):rate(m.rate)}<small>${shown?(known?'checked':''):(y.time+' min')}</small></span></button>`;
+ }).join('');
+ $('pair').innerHTML=`<div><span class="label">${shown?'After check':'Provisional pair'}</span><b>${pairName}</b></div><div class="target"><span class="label">Expected replications</span><b>${(sum(pair,shown)/100).toFixed(2)} / 2</b></div>`;
+ document.querySelector('.column > span:last-child').textContent=shown?'Check':'Pts/min';
+ document.querySelector('.subtitle').textContent=shown?'One check applied. Selecting another proposal starts a fresh comparison.':'Ranked by replication chance. Select a proposal to inspect its check.';
+ const start=`<div class="between"><span class="label">${shown?'Fictional evidence · '+x.name:!assess(top).gain?'No expected gain':top===x?'Recommended check':'Alternative check'}</span><span class="pill">${x.time} min</span></div>`;
+ const metrics=(items)=>'<div class="metrics">'+items.map(t=>`<div><div class="number">${t[0]}</div><span>${t[1]}</span></div>`).join('')+'</div>';
+ if(shown){
+  const b=a[shown.key],pass=shown.key==='pass',result=pass?'Pass':'Fail';
+  $('panel').innerHTML=start+`<div class="rise"><h2>${b.enter?b.change:'Keep the original pair'}</h2><p>${x.name} moves from ${pct(prior(x))} to ${pct(prob(x,shown))} estimated replication chance.</p><div class="evidence"><h3 style="color:${pass?'var(--lime)':'var(--orange)'}">${result} · ${x.name}</h3><p>${pass?x.yes:x.no}</p></div>`+
+  metrics([['+'+num(b.gain),'Points gained'],[(sum(rank().slice(0,2),shown)/100).toFixed(2),'Keep old pair'],[(sum(pair,shown)/100).toFixed(2),'Best pair now']])+
+  '<p class="calc">Both pairs use the same evidence. The gain measures the benefit of switching, in hundredths of an expected replication.</p></div><div class="buttonrow"><button class="primary" id="alternate">Try the '+(pass?'fail':'pass')+' result '+arrow+'</button><button class="secondary" id="back">Back to checks</button></div>';
+  if(x.q===0||x.q===100)$('alternate').disabled=true;
+  $('alternate').onclick=()=>reveal(pass?'fail':'pass');
+  $('back').onclick=()=>{shown=null;render();$('reveal').focus({preventScroll:true})};
+  $('status').textContent=result+'. '+b.change+'. New shortlist '+pairName+'.';
+ }else{
+  const branch=b=>`<div class="branch ${b.key==='fail'?'bad':''}"><span class="odds">${b.weight}% ${b.key}</span><div class="change">${b.change}</div><div class="forecast">${pct(prior(x))} → ${pct(x[b.key])}</div></div>`;
+  const d=a.pass.gain?a.pass:a.fail;
+  const runner=data.filter(y=>y!==x).sort((u,v)=>assess(v).rate-assess(u).rate)[0],threshold=a.gain/assess(runner).rate;
+  const crossover=x===top&&a.gain>0&&threshold<999?'<p class="hint">If this takes '+(Math.floor(threshold)+1)+' minutes or more, check '+runner.name+' first.</p>':'';
+  $('panel').innerHTML=start+`<h2>${assess(top).gain?(x===top?'Check ':'Inspect ')+x.name:'Keep the shortlist'}</h2><p>${x.check}</p>`+
+  metrics([[rate(a.rate),'Points / min'],['+'+num(a.gain),'Expected points'],[pct(a.flip),'Chance of swap']])+
+  `<div class="branches">${branch(a.pass)}${branch(a.fail)}</div>
+  <div class="eq">${a.gain?pct(d.weight)+' × ('+pct(prob(d.enter,{id:x.id,key:d.key}))+' − '+pct(prob(d.leave,{id:x.id,key:d.key}))+') ÷ '+x.time+' = '+rate(a.rate)+' pts/min':'No gain from switching on either likely result.'}</div>
+  <p class="calc">${x===top?(a.gain?'The other result adds no gain. Each point is 0.01 expected replications.':'Consider stopping review or finding a more informative check.'):('Compare with '+top.name+' at '+rate(assess(top).rate)+' points per minute.')}</p>${crossover}<div class="buttonrow"><button class="primary" id="reveal">Reveal example evidence ${arrow}</button>${x===top?'':'<button class="secondary" id="best">Best check</button>'}</div>`;
+  $('reveal').onclick=()=>reveal(x.q===0?'fail':'pass');
+  if($('best'))$('best').onclick=()=>{active=top.id;render();$('reveal').focus({preventScroll:true})};
+  $('status').textContent=x.name+' check. '+num(a.rate)+' expected points per minute. '+pairName+' shortlisted.';
+ }
+}
+function reveal(key){shown={id:active,key};render();($('alternate').disabled?$('back'):$('alternate')).focus({preventScroll:true})}
+$('rows').addEventListener('click',e=>{const btn=e.target.closest('[data-id]');if(!btn)return;shown=null;active=btn.dataset.id;render();document.querySelector('[data-id="'+active+'"]').focus({preventScroll:true});if(window.innerWidth<=980)$('panel').scrollIntoView({block:'nearest'})});
+function init(){data=cases.map(x=>({...x}));active=best().id;shown=null;$('method').open=false;render()}
+$('reset').onclick=init;
+const labels={q:'Pass odds',pass:'If pass',fail:'If fail',time:'Minutes'};
+$('edit').onclick=()=>{
+ $('error').textContent='';
+ $('fields').innerHTML=data.map(x=>'<div class="formrow"><span class="name">'+x.name+'</span>'+Object.entries(labels).map(([k,title])=>`<input type="number" min="${k==='time'?1:0}" max="${k==='time'?999:100}" required name="${x.id+k}" aria-label="${x.name} ${title}" value="${x[k]}">`).join('')+'</div>').join('');
+ $('editor').showModal();
+};
+$('cancel').onclick=()=>$('editor').close();
+$('forecasts').onsubmit=e=>{
+ e.preventDefault();
+ const values=new FormData(e.target),next=data.map(x=>({...x,...Object.fromEntries(Object.keys(labels).map(k=>[k,Number(values.get(x.id+k))]))}));
+ const issue=next.find(x=>x.pass<x.fail);
+ if(issue){$('error').textContent=issue.name+' requires a pass estimate at least as high as its fail estimate.';return}
+ data=next;active=best().id;shown=null;$('editor').close();render();
+};
+init();
+</script>
+</body>
+</html>
